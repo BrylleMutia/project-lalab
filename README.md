@@ -17,7 +17,7 @@ outbox, and a Supabase PostgreSQL/RLS backend.
 - Deterministic Today action priority and pending/snoozed/completed states.
 - Searchable notes, planning history, private daily reflection, atomic weekly check-in reveal, and
   the transient Papa Jack guide.
-- Passwordless six-digit email OTP, create/join/wait/revoke pairing routes, and invite deep links.
+- Passwordless email magic links, native auth callbacks, create/join/wait/revoke pairing routes, and invite deep links.
 - SQLCipher cache on native, SecureStore key management, optimistic writes, outbox replay,
   tombstones, version-gated updates, and scoped Realtime refresh.
 - Contextual local notification permission, generic remote push bodies, and optional app lock.
@@ -42,6 +42,17 @@ npm run start:dev-client:automation
 ```
 
 Both commands explicitly use port `8082`.
+
+For physical-phone testing across networks, tunnel mode uses the project-pinned `@expo/ngrok`
+package rather than relying on a globally installed executable:
+
+```powershell
+npm run start:dev-client:tunnel
+```
+
+This manual command keeps Metro on reserved port `8081`. Automated tunnel verification uses
+`npm run start:dev-client:tunnel:automation` on port `8082`. Tunnel mode carries Metro traffic
+only; it does not make a Supabase server on `127.0.0.1` reachable from the phone.
 
 The web target is a layout and interaction-verification surface only. It is intentionally forced
 into demo mode so relationship data and auth sessions cannot fall back to plaintext browser
@@ -74,6 +85,48 @@ npm run supabase:test
 ```
 
 Docker Desktop must be running for the local Supabase stack and pgTAP suite.
+
+Lalab uses a dedicated local port range so it can run alongside other Supabase projects:
+
+```text
+API:             http://127.0.0.1:55321
+Database:        postgresql://postgres:postgres@127.0.0.1:55322/postgres
+Studio:          http://127.0.0.1:55323
+Local email UI:  http://127.0.0.1:55324
+```
+
+After `npm run supabase:start`, copy the local publishable key printed by the CLI into your
+uncommitted `.env.local` when you want the native app to use the local backend. Choose the API
+host for the device being tested:
+
+- Windows-hosted web or an emulator that shares the host network: `http://127.0.0.1:55321`
+- Android Emulator: `http://10.0.2.2:55321`
+- Physical phone: `http://YOUR_WINDOWS_LAN_IP:55321` while both devices are on the same network
+
+Windows Firewall must allow the physical phone to reach port `55321`. The existing hosted-project
+values can remain in `.env` for hosted testing.
+
+### Magic-link authentication settings
+
+Configure the Supabase project with:
+
+```text
+Scheme:       lalab
+Callback:     lalab://auth/callback
+Allowlist:    lalab://**
+Auth method:  Email magic link
+```
+
+Under Authentication → URL Configuration, add `lalab://**` to the redirect URL allowlist. Under
+Authentication → Email Templates → Magic Link, the link target must be:
+
+```html
+{{ .ConfirmationURL }}
+```
+
+The app passes `lalab://auth/callback` as `emailRedirectTo`. The callback accepts both Supabase
+implicit-flow token fragments and PKCE authorization codes, stores the resulting session in the
+encrypted native database adapter, and then continues to workspace pairing or Today.
 
 ## Development builds
 

@@ -28,7 +28,7 @@ Lalab is a shared couple workspace whose recommendations come from the pair's ow
 
 ## Operating Context
 
-- Each partner signs in using an email one-time code and joins one active two-person workspace.
+- Each partner signs in using a secure email magic link that opens Lalab on the same device, then joins one active two-person workspace.
 - Everyday notes, plans, promises, and profile facts default to shared.
 - Daily reflections, unrevealed check-in responses, authentication data, and Papa Jack sessions are private by rule.
 - Both partners use the app in brief daily moments, while planning dates and events, during an evening reflection, and during a weekly check-in.
@@ -60,7 +60,7 @@ Lalab is a shared couple workspace whose recommendations come from the pair's ow
 ## Evidence on Hand
 
 - The reference information sheet supplies the original concept, process loop, feature list, and sample dashboard.
-- The user confirmed the two-account shared workspace, Supabase backend, shared-by-default model, email OTP, answer-then-reveal check-ins, read-only archives after unlinking, core-loop MVP breadth, Papa Jack inclusion, adaptive iOS/Android target, Lalab name, new mark, English-first copy, and Correspondence Desk direction.
+- The user confirmed the two-account shared workspace, Supabase backend, shared-by-default model, email magic-link authentication, answer-then-reveal check-ins, read-only archives after unlinking, core-loop MVP breadth, Papa Jack inclusion, adaptive iOS/Android target, Lalab name, new mark, English-first copy, and Correspondence Desk direction.
 - No production Supabase project, credentials, EAS project, real user content, testimonials, metrics, pricing, or public claims are present. Future work must not fabricate them.
 
 ## Product Principles

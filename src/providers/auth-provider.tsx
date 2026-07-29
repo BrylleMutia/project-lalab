@@ -3,13 +3,13 @@ import React, { type PropsWithChildren } from 'react';
 import { AppState } from 'react-native';
 
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
+import { sendMagicLink } from '@/services/auth';
 
 type AuthContextValue = {
   session: Session | null;
   loading: boolean;
   isDemo: boolean;
-  sendOtp: (email: string) => Promise<void>;
-  verifyOtp: (email: string, token: string) => Promise<void>;
+  sendMagicLink: (email: string) => Promise<void>;
   signOut: () => Promise<void>;
 };
 
@@ -50,19 +50,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
       session,
       loading,
       isDemo: !isSupabaseConfigured,
-      async sendOtp(email) {
-        if (!supabase) return;
-        const { error } = await supabase.auth.signInWithOtp({
-          email,
-          options: { shouldCreateUser: true },
-        });
-        if (error) throw error;
-      },
-      async verifyOtp(email, token) {
-        if (!supabase) return;
-        const { error } = await supabase.auth.verifyOtp({ email, token, type: 'email' });
-        if (error) throw error;
-      },
+      sendMagicLink,
       async signOut() {
         if (supabase) await supabase.auth.signOut();
       },

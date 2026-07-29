@@ -74,6 +74,7 @@ export default function RootLayout() {
                 options={{ title: 'Papa Jack', presentation: 'fullScreenModal' }}
               />
               <Stack.Screen name="sign-in" options={{ title: 'Sign in', presentation: 'modal' }} />
+              <Stack.Screen name="auth/callback" options={{ headerShown: false }} />
               <Stack.Screen name="pairing" options={{ title: 'Your Lalab', presentation: 'modal' }} />
               <Stack.Screen name="invite/[token]" options={{ headerShown: false }} />
               <Stack.Screen name="plans/[id]" options={{ title: 'Plan' }} />
