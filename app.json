@@ -1,0 +1,74 @@
+{
+  "expo": {
+    "name": "Lalab",
+    "slug": "lalab",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/lalab-icon.png",
+    "scheme": "lalab",
+    "newArchEnabled": true,
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.brylle.lalab",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Use Face ID to keep your Lalab workspace private."
+      }
+    },
+    "android": {
+      "package": "com.brylle.lalab",
+      "adaptiveIcon": {
+        "backgroundColor": "#F7EEF0",
+        "foregroundImage": "./assets/images/lalab-android-foreground.png",
+        "monochromeImage": "./assets/images/lalab-android-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": true,
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/lalab-favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F7EEF0",
+          "image": "./assets/images/lalab-splash.png",
+          "imageWidth": 132,
+          "dark": {
+            "backgroundColor": "#1C1719",
+            "image": "./assets/images/lalab-splash.png"
+          }
+        }
+      ],
+      [
+        "expo-sqlite",
+        {
+          "useSQLCipher": true
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": true,
+          "faceIDPermission": "Use Face ID to keep your Lalab workspace private."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/lalab-notification.png",
+          "color": "#A62F58",
+          "defaultChannel": "lalab-general"
+        }
+      ],
+      "expo-local-authentication"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

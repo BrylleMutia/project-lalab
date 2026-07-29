@@ -1,0 +1,146 @@
+import type { LalabState } from '@/domain/types';
+
+const now = new Date();
+const inDays = (days: number, hour = 18) => {
+  const value = new Date(now);
+  value.setDate(value.getDate() + days);
+  value.setHours(hour, 0, 0, 0);
+  return value.toISOString();
+};
+
+const weekStart = new Date(now);
+weekStart.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+weekStart.setHours(0, 0, 0, 0);
+
+export const initialLalabState: LalabState = {
+  currentUserId: 'demo-brylle',
+  workspace: {
+    id: 'demo-lalab',
+    status: 'active',
+    name: 'Our Lalab',
+    memberIds: ['demo-brylle', 'demo-partner'],
+    inviteCode: 'LALAB-2OF2',
+    inviteExpiresAt: inDays(1),
+  },
+  profiles: [
+    {
+      id: 'demo-brylle',
+      displayName: 'Brylle',
+      email: 'brylle@example.com',
+      favorites: ['Quiet cafés', 'Golden-hour walks'],
+      preferences: ['Plans written down', 'A little notice before busy weeks'],
+      stressors: ['Last-minute changes'],
+      preferredSupport: ['Ask before solving', 'Send encouragement before presentations'],
+      importantPeople: ['Family', 'Close friends'],
+    },
+    {
+      id: 'demo-partner',
+      displayName: 'My person',
+      email: 'partner@example.com',
+      favorites: ['Art museums', 'Mango desserts'],
+      preferences: ['Slow Saturdays', 'Thoughtful messages'],
+      stressors: ['Presentation days'],
+      preferredSupport: ['Listen first', 'Offer practical help'],
+      importantPeople: ['Papa Jack', 'College friends'],
+    },
+  ],
+  items: [
+    {
+      id: 'demo-event',
+      workspaceId: 'demo-lalab',
+      authorId: 'demo-partner',
+      subjectId: 'demo-partner',
+      kind: 'event',
+      title: 'Her presentation',
+      detail: 'Ask what kind of support would feel useful.',
+      visibility: 'shared',
+      status: 'open',
+      startsAt: inDays(2, 15),
+      version: 1,
+      createdAt: inDays(-4),
+      updatedAt: inDays(-4),
+      syncState: 'synced',
+    },
+    {
+      id: 'demo-date',
+      workspaceId: 'demo-lalab',
+      authorId: 'demo-brylle',
+      kind: 'date_idea',
+      title: 'Plan next Saturday',
+      detail: 'Try the new bookshop, then choose somewhere for dinner.',
+      visibility: 'shared',
+      status: 'open',
+      dueAt: inDays(5, 10),
+      version: 1,
+      createdAt: inDays(-5),
+      updatedAt: inDays(-5),
+      syncState: 'synced',
+    },
+    {
+      id: 'demo-mention',
+      workspaceId: 'demo-lalab',
+      authorId: 'demo-brylle',
+      subjectId: 'demo-partner',
+      kind: 'mention',
+      title: 'Wants to visit Pinto Art Museum',
+      detail: 'Save this for a calm weekend.',
+      visibility: 'shared',
+      status: 'open',
+      version: 1,
+      createdAt: inDays(-8),
+      updatedAt: inDays(-8),
+      syncState: 'synced',
+    },
+    {
+      id: 'demo-promise',
+      workspaceId: 'demo-lalab',
+      authorId: 'demo-brylle',
+      assigneeId: 'demo-brylle',
+      kind: 'promise',
+      title: 'Book the dinner table',
+      detail: 'Somewhere quiet, not rushed.',
+      visibility: 'shared',
+      status: 'open',
+      dueAt: inDays(1, 12),
+      version: 1,
+      createdAt: inDays(-2),
+      updatedAt: inDays(-2),
+      syncState: 'synced',
+    },
+    {
+      id: 'demo-private',
+      workspaceId: 'demo-lalab',
+      authorId: 'demo-brylle',
+      kind: 'mention',
+      title: 'Remember to ask, not assume',
+      visibility: 'private',
+      status: 'open',
+      version: 1,
+      createdAt: inDays(-1),
+      updatedAt: inDays(-1),
+      syncState: 'synced',
+    },
+  ],
+  reflections: [],
+  checkIn: {
+    id: 'demo-check-in',
+    workspaceId: 'demo-lalab',
+    weekOf: weekStart.toISOString(),
+    status: 'draft',
+    responses: {},
+    version: 1,
+  },
+  notificationPreferences: {
+    plan: true,
+    promise: true,
+    reflection: true,
+    checkIn: true,
+    partnerActivity: true,
+    detailedPreviews: false,
+    dailyReflectionHour: 20,
+    weeklyCheckInDay: 0,
+    weeklyCheckInHour: 19,
+  },
+  biometricLockEnabled: false,
+  hydrated: false,
+};

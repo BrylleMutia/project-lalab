@@ -1,0 +1,2 @@
+-- Intentionally empty. Relationship data is not seeded into shared environments.
+-- Automated policy tests create isolated fixtures inside transactions.
