@@ -386,8 +386,11 @@ inspector_port = 55328
 # The Deno major version to use.
 deno_version = 2
 
-# [edge_runtime.secrets]
-# secret_key = "env(SECRET_VALUE)"
+[edge_runtime.secrets]
+NOTIFICATION_WORKER_SECRET = "env(NOTIFICATION_WORKER_SECRET)"
+
+[functions.dispatch-notification-jobs]
+verify_jwt = false
 
 [analytics]
 enabled = true
