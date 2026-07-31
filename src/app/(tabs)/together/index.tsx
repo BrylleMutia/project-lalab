@@ -113,9 +113,7 @@ export default function TogetherScreen() {
         )
       : segment === 'todos'
         ? authorized.filter((item) => item.kind === 'todo')
-        : authorized.filter((item) =>
-            ['mention', 'profile_fact'].includes(item.kind),
-          );
+        : authorized.filter((item) => item.kind === 'mention');
   const plannedSourceIds = new Set(
     authorized
       .filter((item) => item.kind === 'event' && item.sourceItemId)

@@ -14,7 +14,7 @@ import { useLalab } from '@/providers/lalab-provider';
 import { scheduleItemReminder } from '@/services/notifications';
 import { pickAndUploadBucketPhoto } from '@/repositories/media-repository';
 
-const kinds: RelationshipItemKind[] = ['mention', 'bucket_item', 'todo', 'event', 'promise', 'action', 'profile_fact'];
+const kinds: RelationshipItemKind[] = ['mention', 'bucket_item', 'todo', 'event'];
 
 export default function CaptureScreen() {
   const router = useRouter();
@@ -54,8 +54,6 @@ export default function CaptureScreen() {
             ? { startsAt: parsed.toISOString() }
             : { dueAt: parsed.toISOString() }
           : {}),
-        ...(kind === 'profile_fact' && partnerProfile ? { subjectId: partnerProfile.id } : {}),
-        ...(kind === 'promise' || kind === 'action' ? { assigneeId: state.currentUserId } : {}),
         ...(kind === 'todo' && todoAssignee === 'me'
           ? { assigneeId: state.currentUserId, assigneeMode: 'person' as const }
           : {}),
@@ -71,11 +69,7 @@ export default function CaptureScreen() {
         ...(kind === 'bucket_item' ? { bucketCategory } : {}),
         ...(kind === 'bucket_item' && coverPath ? { coverPath } : {}),
       });
-      if (
-        ((item.kind === 'event' && state.notificationPreferences.plan) ||
-          (item.kind === 'promise' && state.notificationPreferences.promise)) &&
-        (item.startsAt || item.dueAt)
-      ) {
+      if (item.kind === 'event' && state.notificationPreferences.plan && (item.startsAt || item.dueAt)) {
         await scheduleItemReminder(item, state.notificationPreferences).catch(() => false);
       }
       if (router.canGoBack()) router.back();
@@ -98,7 +92,6 @@ export default function CaptureScreen() {
                 accessibilityState={{ checked: selected }}
                 onPress={() => {
                   setKind(option);
-                  if (option === 'profile_fact') setVisibility('shared');
                 }}
                 style={{
                   minHeight: 44,
@@ -123,14 +116,11 @@ export default function CaptureScreen() {
         <VisibilitySelector
           value={visibility}
           onChange={setVisibility}
-          privateDisabled={kind === 'profile_fact'}
         />
         <AppText variant="caption" color={theme.textSecondary}>
-          {kind === 'profile_fact'
-            ? 'A remembered profile fact is shared and cannot overwrite your partner’s own profile.'
-            : visibility === 'private'
-              ? 'Only you can fetch this record.'
-              : 'Shared is selected by default for everyday couple records.'}
+          {visibility === 'private'
+            ? 'Only you can fetch this record.'
+            : 'Shared is selected by default for everyday couple records.'}
         </AppText>
       </FormSection>
 
@@ -231,7 +221,7 @@ export default function CaptureScreen() {
         multiline
         maxLength={2000}
       />
-      {kind === 'event' || kind === 'promise' || kind === 'action' || kind === 'todo' ? (
+      {kind === 'event' || kind === 'todo' ? (
         <Field
           label={kind === 'event' ? 'Starts at (optional)' : 'Due at (optional)'}
           placeholder="2026-08-02 15:00"
