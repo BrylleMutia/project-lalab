@@ -1,6 +1,6 @@
-import { useRouter } from 'expo-router';
+import { useNavigation, useRouter } from 'expo-router';
 import React from 'react';
-import { AccessibilityInfo, Alert, View } from 'react-native';
+import { AccessibilityInfo, Alert, Pressable, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { PrimaryButton, TextButton } from '@/components/controls';
@@ -21,6 +21,7 @@ const steps = [
 
 export default function PapaJackScreen() {
   const router = useRouter();
+  const navigation = useNavigation();
   const theme = useTheme();
   const { state, addItem } = useLalab();
   const [index, setIndex] = React.useState(0);
@@ -34,10 +35,26 @@ export default function PapaJackScreen() {
   }, []);
 
   const step = steps[index]!;
-  const close = () => {
+  const close = React.useCallback(() => {
     if (router.canGoBack()) router.back();
-    else router.replace('/(tabs)/reflect');
-  };
+    else router.replace('/(tabs)/check-in' as never);
+  }, [router]);
+
+  React.useLayoutEffect(() => {
+    navigation.setOptions({
+      headerRight: () => (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Exit Papa Jack"
+          onPress={close}
+          style={{ minWidth: 48, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
+          <AppText variant="label" color={theme.error}>
+            Exit
+          </AppText>
+        </Pressable>
+      ),
+    });
+  }, [close, navigation, theme.error]);
 
   async function share() {
     if (!action.trim()) {
@@ -88,8 +105,8 @@ export default function PapaJackScreen() {
           backgroundColor: theme.paper,
           boxShadow: `0 10px 24px ${theme.shadow}`,
         }}>
-        <Glyph name={index === 0 ? 'pause' : index === steps.length - 1 ? 'check' : 'reflection'} size={36} color={theme.primary} />
-        <AppText variant="caption" color={theme.primary}>
+        <Glyph name={index === 0 ? 'pause' : index === steps.length - 1 ? 'check' : 'reflection'} size={36} color={theme.accent} />
+        <AppText variant="caption" color={theme.accent}>
           STEP {index + 1} OF {steps.length}
         </AppText>
         <AppText variant="display">{step.title}</AppText>
