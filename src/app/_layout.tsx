@@ -89,6 +89,17 @@ export default function RootLayout() {
                 }}
               />
               <Stack.Screen
+                name="new-letter"
+                options={{ title: 'New letter', presentation: 'fullScreenModal' }}
+              />
+              <Stack.Screen name="letters/[id]" options={{ title: 'Letter' }} />
+              <Stack.Screen name="letters/index" options={{ title: 'Letters' }} />
+              <Stack.Screen name="workspace" options={{ title: 'Our Lalab', presentation: 'formSheet' }} />
+              <Stack.Screen name="updates" options={{ title: 'Updates', presentation: 'formSheet' }} />
+              <Stack.Screen name="coach/[id]" options={{ title: 'Lalab Coach' }} />
+              <Stack.Screen name="calendar/[id]" options={{ title: 'Event' }} />
+              <Stack.Screen name="oauthredirect" options={{ headerShown: false }} />
+              <Stack.Screen
                 name="reflection"
                 options={{ title: 'Daily Reflection', presentation: 'formSheet' }}
               />
