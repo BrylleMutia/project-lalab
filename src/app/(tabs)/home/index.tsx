@@ -11,11 +11,11 @@ import { formatMoment } from '@/lib/format';
 import { useTheme } from '@/hooks/use-theme';
 import { useLalab } from '@/providers/lalab-provider';
 
-function greeting() {
+function greeting(name: string) {
   const hour = new Date().getHours();
-  if (hour < 12) return 'Good morning, you two';
-  if (hour < 18) return 'Good afternoon, you two';
-  return 'Good evening, you two';
+  if (hour < 12) return `Good morning, ${name}`;
+  if (hour < 18) return `Good afternoon, ${name}`;
+  return `Good evening, ${name}`;
 }
 
 export default function HomeScreen() {
@@ -54,7 +54,7 @@ export default function HomeScreen() {
   return (
     <Screen>
       <PartnerHeader
-        title={greeting()}
+        title={greeting(currentProfile?.displayName ?? 'you')}
         current={currentProfile}
         partner={partnerProfile}
         showBell
