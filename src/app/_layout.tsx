@@ -104,7 +104,7 @@ export default function RootLayout() {
                 options={{ title: 'Daily Reflection', presentation: 'formSheet' }}
               />
               <Stack.Screen
-                name="check-in"
+                name="weekly-check-in"
                 options={{ title: 'Weekly Check-in', presentation: 'formSheet' }}
               />
               <Stack.Screen

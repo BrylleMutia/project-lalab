@@ -160,7 +160,7 @@ export default function CheckInTabScreen() {
             />
           </View>
         </View>
-        <PrimaryButton onPress={() => router.push('/check-in')}>
+        <PrimaryButton onPress={() => router.push('/weekly-check-in' as never)}>
           {mine ? 'Continue our check-in' : 'Start my check-in'}
         </PrimaryButton>
       </View>
