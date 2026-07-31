@@ -1,32 +1,43 @@
-import { NativeTabs } from 'expo-router/unstable-native-tabs';
+import { Tabs } from 'expo-router';
 
+import { Glyph } from '@/components/glyph';
 import { useTheme } from '@/hooks/use-theme';
 
-const tabs = [
-  { name: 'home', label: 'Home', sf: 'house', sfSelected: 'house.fill', md: 'home' },
-  { name: 'together', label: 'Together', sf: 'heart', sfSelected: 'heart.fill', md: 'favorite' },
-  { name: 'calendar', label: 'Calendar', sf: 'calendar', sfSelected: 'calendar', md: 'calendar_month' },
-  { name: 'check-in', label: 'Check-in', sf: 'heart.text.square', sfSelected: 'heart.text.square.fill', md: 'fact_check' },
-  { name: 'coach', label: 'Coach', sf: 'bubble.left.and.text.bubble.right', sfSelected: 'bubble.left.and.text.bubble.right.fill', md: 'forum' },
+type TabDef = {
+  name: 'home' | 'together' | 'calendar' | 'check-in' | 'coach';
+  label: string;
+  glyph: 'home' | 'heart' | 'calendar' | 'bell' | 'coach';
+};
+
+const tabs: readonly TabDef[] = [
+  { name: 'home', label: 'Home', glyph: 'home' },
+  { name: 'together', label: 'Together', glyph: 'heart' },
+  { name: 'calendar', label: 'Calendar', glyph: 'calendar' },
+  { name: 'check-in', label: 'Check-in', glyph: 'bell' },
+  { name: 'coach', label: 'Coach', glyph: 'coach' },
 ] as const;
 
 export default function TabsLayout() {
   const theme = useTheme();
   return (
-    <NativeTabs
-      backgroundColor={theme.paper}
-      iconColor={{ default: theme.textSecondary, selected: theme.accent }}
-      labelStyle={{ color: theme.textSecondary }}
-      tintColor={theme.accent}>
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: theme.accent,
+        tabBarInactiveTintColor: theme.textSecondary,
+        tabBarStyle: { backgroundColor: theme.paper, borderTopColor: theme.outline },
+        tabBarLabelStyle: { fontFamily: 'Lora_400Regular' },
+      }}>
       {tabs.map((tab) => (
-        <NativeTabs.Trigger key={tab.name} name={tab.name}>
-          <NativeTabs.Trigger.Label>{tab.label}</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Icon
-            sf={{ default: tab.sf, selected: tab.sfSelected }}
-            md={tab.md}
-          />
-        </NativeTabs.Trigger>
+        <Tabs.Screen
+          key={tab.name}
+          name={tab.name}
+          options={{
+            title: tab.label,
+            tabBarIcon: ({ color }) => <Glyph name={tab.glyph} color={color} />,
+          }}
+        />
       ))}
-    </NativeTabs>
+    </Tabs>
   );
 }
