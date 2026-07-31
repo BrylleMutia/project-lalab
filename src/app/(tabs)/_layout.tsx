@@ -38,6 +38,11 @@ export default function TabsLayout() {
           }}
         />
       ))}
+      <Tabs.Screen name="today" options={{ href: null }} />
+      <Tabs.Screen name="notes" options={{ href: null }} />
+      <Tabs.Screen name="plans" options={{ href: null }} />
+      <Tabs.Screen name="reflect" options={{ href: null }} />
+      <Tabs.Screen name="us" options={{ href: null }} />
     </Tabs>
   );
 }
