@@ -15,6 +15,8 @@ export function itemKindLabel(kind: RelationshipItemKind) {
   return {
     mention: 'Mention',
     event: 'Plan / Event',
+    bucket_item: 'Bucket wish',
+    todo: 'Shared todo',
     date_idea: 'Date idea',
     promise: 'Promise',
     action: 'Action',
