@@ -15,7 +15,7 @@ export function PrimaryButton({
 }: PropsWithChildren<{
   onPress: () => void;
   disabled?: boolean;
-  icon?: 'check' | 'compose' | 'share';
+  icon?: 'calendar' | 'check' | 'compose' | 'share';
 }>) {
   const theme = useTheme();
   return (
@@ -50,20 +50,61 @@ export function TextButton({
   children,
   onPress,
   destructive = false,
-}: PropsWithChildren<{ onPress: () => void; destructive?: boolean }>) {
+  disabled = false,
+}: PropsWithChildren<{ onPress: () => void; destructive?: boolean; disabled?: boolean }>) {
   const theme = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => ({
         minHeight: process.env.EXPO_OS === 'ios' ? 44 : 48,
         paddingHorizontal: Spacing.md,
         alignItems: 'center',
         justifyContent: 'center',
-        opacity: pressed ? 0.65 : 1,
+        opacity: disabled ? 0.45 : pressed ? 0.65 : 1,
       })}>
-      <AppText variant="label" color={destructive ? theme.error : theme.primary}>
+      <AppText variant="label" color={destructive ? theme.error : theme.accent}>
+        {children}
+      </AppText>
+    </Pressable>
+  );
+}
+
+export function SecondaryButton({
+  children,
+  onPress,
+  disabled = false,
+  icon,
+}: PropsWithChildren<{
+  onPress: () => void;
+  disabled?: boolean;
+  icon?: 'calendar' | 'camera' | 'compose' | 'plus';
+}>) {
+  const theme = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        minHeight: process.env.EXPO_OS === 'ios' ? 44 : 48,
+        paddingHorizontal: Spacing.lg,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: Spacing.sm,
+        borderRadius: Radius.md,
+        borderCurve: 'continuous',
+        borderWidth: 1,
+        borderColor: disabled ? theme.outline : theme.outlineStrong,
+        backgroundColor: pressed ? theme.roseWash : theme.paper,
+      })}>
+      {icon ? <Glyph name={icon} size={18} color={disabled ? theme.outlineStrong : theme.accent} /> : null}
+      <AppText variant="label" color={disabled ? theme.outlineStrong : theme.accent}>
         {children}
       </AppText>
     </Pressable>
@@ -129,7 +170,7 @@ export function VisibilitySelector({
             <Glyph
               name={option === 'private' ? 'lock' : 'people'}
               size={17}
-              color={disabled ? theme.outlineStrong : selected ? theme.primary : theme.textSecondary}
+              color={disabled ? theme.outlineStrong : selected ? theme.accent : theme.textSecondary}
             />
             <AppText
               variant="label"
@@ -157,7 +198,7 @@ export function StatusChip({
       : tone === 'warning'
         ? theme.warning
         : tone === 'rose'
-          ? theme.primary
+          ? theme.accent
           : theme.textSecondary;
   const background = tone === 'rose' ? theme.roseWash : theme.paperSecondary;
   return (

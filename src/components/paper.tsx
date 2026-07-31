@@ -70,8 +70,8 @@ export function OpenLetter({
           }}
         />
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: Spacing.sm }}>
-          <Glyph name={icon} size={18} color={theme.primary} />
-          <AppText variant="label" color={theme.primary} style={{ letterSpacing: 0.6 }}>
+          <Glyph name={icon} size={18} color={theme.accent} />
+          <AppText variant="label" color={theme.accent} style={{ letterSpacing: 0.6 }}>
             {label}
           </AppText>
         </View>
@@ -184,7 +184,7 @@ export function TrayRow({
           justifyContent: 'center',
           backgroundColor: theme.roseWash,
         }}>
-        <Glyph name={icon} size={21} color={theme.primary} />
+        <Glyph name={icon} size={21} color={theme.accent} />
       </View>
       <View style={{ flex: 1, gap: 2 }}>
         <AppText variant="bodyStrong">{title}</AppText>
@@ -230,7 +230,7 @@ export function PaperRow({
         borderCurve: 'continuous',
         backgroundColor: pressed ? theme.roseWash : theme.paper,
       })}>
-      <Glyph name={icon} color={theme.primary} />
+      <Glyph name={icon} color={theme.accent} />
       <View style={{ flex: 1, gap: 3 }}>
         <AppText variant="bodyStrong">{title}</AppText>
         {detail ? (
@@ -239,7 +239,7 @@ export function PaperRow({
           </AppText>
         ) : null}
         {meta ? (
-          <AppText variant="caption" color={theme.primary}>
+          <AppText variant="caption" color={theme.accent}>
             {meta}
           </AppText>
         ) : null}

@@ -19,7 +19,7 @@ export async function requestNotificationPermission() {
       name: 'Lalab reminders',
       importance: Notifications.AndroidImportance.DEFAULT,
       vibrationPattern: [0, 180],
-      lightColor: '#A62F58',
+      lightColor: '#F2AFC2',
     });
   }
   const current = await Notifications.getPermissionsAsync();

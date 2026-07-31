@@ -20,10 +20,10 @@ export function BrandMark({ size = 44 }: { size?: number }) {
           d="M214 340C214 313.49 235.49 292 262 292H594L690 388V772C690 798.51 668.51 820 642 820H262C235.49 820 214 798.51 214 772V340Z"
           fill={theme.paper}
         />
-        <Path d="M594 292V364C594 390.51 615.49 412 642 412H690L594 292Z" fill={theme.primary} />
+        <Path d="M594 292V364C594 390.51 615.49 412 642 412H690L594 292Z" fill={theme.accent} />
         <Path
           d="M340 468V650C340 676.51 361.49 698 388 698H522"
-          stroke={theme.primary}
+          stroke={theme.accent}
           strokeWidth="64"
           strokeLinecap="round"
           strokeLinejoin="round"

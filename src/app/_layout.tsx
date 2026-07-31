@@ -1,15 +1,35 @@
 import '@/global.css';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider, useRouter } from 'expo-router';
+import {
+  Lora_400Regular,
+  Lora_600SemiBold,
+  useFonts,
+} from '@expo-google-fonts/lora';
+import { DefaultTheme, Stack, ThemeProvider, useRouter } from 'expo-router';
 import * as Notifications from 'expo-notifications';
 import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
 import React from 'react';
-import { Platform, useColorScheme } from 'react-native';
+import { Platform } from 'react-native';
 
 import { PrivacyGate } from '@/components/privacy-gate';
+import { Colors } from '@/constants/theme';
 import { AuthProvider } from '@/providers/auth-provider';
 import { LalabProvider } from '@/providers/lalab-provider';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
+
+const navigationTheme = {
+  ...DefaultTheme,
+  colors: {
+    ...DefaultTheme.colors,
+    primary: Colors.light.accent,
+    background: Colors.light.background,
+    card: Colors.light.paper,
+    text: Colors.light.text,
+    border: Colors.light.outline,
+    notification: Colors.light.accent,
+  },
+};
 
 function NotificationRouter() {
   const router = useRouter();
@@ -30,25 +50,32 @@ function NotificationRouter() {
 }
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  const theme = Colors.light;
+  const [fontsLoaded, fontError] = useFonts({
+    Lora_400Regular,
+    Lora_600SemiBold,
+  });
 
   React.useEffect(() => {
-    SplashScreen.hideAsync().catch(() => undefined);
-  }, []);
+    if (fontsLoaded || fontError) SplashScreen.hideAsync().catch(() => undefined);
+  }, [fontError, fontsLoaded]);
+
+  if (!fontsLoaded && !fontError) return null;
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <ThemeProvider value={navigationTheme}>
       <AuthProvider>
         <LalabProvider>
+          <StatusBar style="dark" />
           <NotificationRouter />
           <PrivacyGate>
             <Stack
               screenOptions={{
                 headerBackTitle: 'Back',
                 headerShadowVisible: false,
-                headerStyle: { backgroundColor: colorScheme === 'dark' ? '#171315' : '#F3EFEE' },
-                headerTintColor: colorScheme === 'dark' ? '#FFF7F8' : '#211A1D',
-                contentStyle: { backgroundColor: colorScheme === 'dark' ? '#171315' : '#F3EFEE' },
+                headerStyle: { backgroundColor: theme.background },
+                headerTintColor: theme.text,
+                contentStyle: { backgroundColor: theme.background },
               }}>
               <Stack.Screen name="index" options={{ headerShown: false }} />
               <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

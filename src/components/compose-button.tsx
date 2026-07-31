@@ -22,7 +22,7 @@ export function ComposeHeaderButton() {
         justifyContent: 'center',
         opacity: pressed ? 0.6 : 1,
       })}>
-      <Glyph name="compose" color={theme.primary} />
+      <Glyph name="compose" color={theme.accent} />
     </Pressable>
   );
 }

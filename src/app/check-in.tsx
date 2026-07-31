@@ -29,7 +29,7 @@ function Envelope({
         borderRadius: Radius.md,
         backgroundColor: sealed ? theme.roseWash : theme.paper,
         borderWidth: 1,
-        borderColor: sealed ? theme.primary : theme.outline,
+        borderColor: sealed ? theme.accent : theme.outline,
       }}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: Spacing.sm }}>
         <AppText variant="title">{name}</AppText>

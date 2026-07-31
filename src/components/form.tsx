@@ -20,7 +20,7 @@ export function Field({
         accessibilityLabel={label}
         multiline={multiline}
         placeholderTextColor={theme.textSecondary}
-        selectionColor={theme.primary}
+        selectionColor={theme.accent}
         style={[
           {
             minHeight: multiline ? 112 : 48,
