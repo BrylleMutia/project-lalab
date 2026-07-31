@@ -22,6 +22,7 @@ export function createEmptyState(userId: string, email = ''): LalabState {
       },
     ],
     items: [],
+    letters: [],
     reflections: [],
     checkIn: {
       id: 'not-created',
@@ -31,6 +32,16 @@ export function createEmptyState(userId: string, email = ''): LalabState {
       responses: {},
       version: 1,
     },
+    calendarConnection: {
+      provider: 'google',
+      status: 'disconnected',
+    },
+    calendarExports: [],
+    coachConsent: {
+      provider: 'deepseek',
+      policyVersion: '2026-07-30',
+    },
+    coachThreads: [],
     notificationPreferences: {
       plan: true,
       promise: true,
