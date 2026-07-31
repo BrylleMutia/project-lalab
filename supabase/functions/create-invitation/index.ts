@@ -14,8 +14,20 @@ Deno.serve(async (req) => {
     });
     if (error) throw error;
     const invitation = Array.isArray(data) ? data[0] : data;
+    if (!invitation) throw new Error('The invitation could not be created.');
+    if (!invitation.invitation_id) {
+      return Response.json(
+        {
+          kind: 'existing_workspace',
+          coupleId: invitation.couple_id,
+          workspaceStatus: 'active',
+        },
+        { headers: corsHeaders },
+      );
+    }
     return Response.json(
       {
+        kind: 'invitation',
         coupleId: invitation.couple_id,
         invitationId: invitation.invitation_id,
         expiresAt: invitation.expires_at,
