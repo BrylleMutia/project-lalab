@@ -1,69 +1,70 @@
 # Lalab
 
-Lalab is a private couple workspace for exactly two linked partners. It turns remembered details,
-plans, promises, and recurring reflection into small thoughtful actions without relationship
-scores, streaks, surveillance, or AI advice.
+Lalab is a permanent-light, private couple workspace for exactly two linked partners. It combines
+letters, shared wishes and todos, remembered details, planning, reflection, and optional
+AI-assisted communication support without relationship scores, streaks, surveillance, or
+autonomous actions.
 
-The app is an Expo SDK 56 / React Native 0.85 project with strict TypeScript, Expo Router native
-tabs, a SQLCipher working copy, SecureStore-managed keys and auth sessions, an idempotent offline
-outbox, and a Supabase PostgreSQL/RLS backend.
+The app is built with Expo SDK 56, React Native 0.85, strict TypeScript, Expo Router native tabs,
+SQLCipher SQLite, SecureStore-managed keys and sessions, an idempotent offline outbox, and a
+Supabase PostgreSQL/RLS backend.
 
-## What is implemented
+## Implemented Mail Garden foundation
 
-- Five adaptive tabs: Today, Notes, Plans, Reflect, and Us.
-- Correspondence Desk visual system with an original two-sheet Lalab mark and app-icon exports.
-- Quick Capture for mentions, events, date ideas, promises, actions, and profile facts.
-- Shared-by-default capture with an immediately visible private alternative.
-- Deterministic Today action priority and pending/snoozed/completed states.
-- Searchable notes, planning history, private daily reflection, atomic weekly check-in reveal, and
-  the transient Papa Jack guide.
-- Passwordless email magic links, native auth callbacks, create/join/wait/revoke pairing routes, and invite deep links.
-- SQLCipher cache on native, SecureStore key management, optimistic writes, outbox replay,
-  tombstones, version-gated updates, and scoped Realtime refresh.
-- Contextual local notification permission, generic remote push bodies, and optional app lock.
-- Supabase schema, explicit grants, RLS policies, transactional pairing/check-in/archive RPCs,
-  Edge Functions, and pgTAP policy fixtures.
+- Five adaptive tabs: Home, Together, Calendar, Check-in, and Coach.
+- Warm cream, white, dusty-pink, rose, and botanical Mail Garden design with bundled Lora editorial
+  typography and native controls for accessibility-critical interaction.
+- Recipient-fixed letters with autosaved/offline drafts, server scheduling, one optional photo, up
+  to three authorization-safe memory snapshots, generic pushes, and Sent/Delivered/Read history.
+- Together segments for categorized bucket-list wishes, optional user-owned covers, shared todos
+  with assignment choices, and attributed shared/private notes.
+- Accessible month and agenda Calendar with wish-to-event linkage and explicit one-way, per-user
+  Google Calendar export.
+- Private daily feelings and reflections, deliberate excerpt sharing, sealed atomic weekly
+  check-ins, and the transient Papa Jack guide with persistent Exit.
+- Optional private DeepSeek V4 Pro Coach with per-user disclosure and consent, explicit attachments
+  only, deterministic immediate-danger routing, JSON output validation, pseudonymous provider IDs,
+  aggregate usage/rate controls, and a safe not-configured state.
+- Email magic links, create/join/recover pairing, privacy-safe deep links, generic notifications,
+  SQLCipher caching, optimistic outbox replay, tombstones, and targeted Realtime refresh.
+- Immutable shared archives after unlinking, while unsent letters, private reflection, consent, and
+  Coach history remain owner-only.
 
-## Local demo
+## Local demo and Metro ports
 
-With no `.env.local`, Lalab opens in a clearly labeled on-device demo workspace:
+With no configured Supabase client values, Lalab opens an on-device demo:
 
 ```powershell
 npm install
 npm run start
 ```
 
-Port `8081` is intentionally reserved for manual Expo/physical-phone testing. Automated web/dev
-client checks use:
+Port `8081` is reserved for manual Expo/physical-device work. Automated Metro or web checks use
+`8082`:
 
 ```powershell
 npm run web:automation
 npm run start:dev-client:automation
 ```
 
-Both commands explicitly use port `8082`.
-
-For physical-phone testing across networks, tunnel mode uses the project-pinned `@expo/ngrok`
-package rather than relying on a globally installed executable:
+Tunnel mode for the user’s development client:
 
 ```powershell
 npm run start:dev-client:tunnel
 ```
 
-This manual command keeps Metro on reserved port `8081`. Automated tunnel verification uses
-`npm run start:dev-client:tunnel:automation` on port `8082`. Tunnel mode carries Metro traffic
-only; it does not make a Supabase server on `127.0.0.1` reachable from the phone.
+The project pins `@expo/ngrok`, so a global `ngrok` install is not required. A tunnel carries Metro
+traffic only; it does not make Supabase on `127.0.0.1` reachable from a physical phone.
 
-The web target is a layout and interaction-verification surface only. It is intentionally forced
-into demo mode so relationship data and auth sessions cannot fall back to plaintext browser
-storage. The private release targets are iOS and Android development/internal builds.
+The web target is a layout/interaction verification surface and uses demo data. Private production
+testing targets iOS and Android development or internal-distribution builds.
 
 ## Supabase setup
 
-1. Create a Supabase project in the selected APAC region.
-2. Copy `.env.example` to `.env.local` and add only the project URL and publishable client key.
-   Never add a secret or service-role key to the mobile environment.
-3. Link and apply the local migration:
+1. Create or link the Supabase project in the selected APAC region.
+2. Copy `.env.example` to an uncommitted local environment file and add only safe public client
+   values.
+3. Apply the migrations and deploy the protected functions:
 
 ```powershell
 npx supabase login
@@ -73,20 +74,23 @@ npx supabase functions deploy create-invitation
 npx supabase functions deploy accept-invitation
 npx supabase functions deploy unlink
 npx supabase functions deploy dispatch-push
+npx supabase functions deploy dispatch-notification-jobs
 npx supabase functions deploy delete-account
+npx supabase functions deploy coach-respond
+npx supabase functions deploy google-calendar-exchange
+npx supabase functions deploy google-calendar-export
+npx supabase functions deploy google-calendar-disconnect
 ```
 
-4. Generate database types after the local stack is running:
+4. With Docker Desktop running, validate the local database and generate current database types:
 
 ```powershell
 npm run supabase:start
-npm run supabase:types
 npm run supabase:test
+npm run supabase:types
 ```
 
-Docker Desktop must be running for the local Supabase stack and pgTAP suite.
-
-Lalab uses a dedicated local port range so it can run alongside other Supabase projects:
+The project’s dedicated local ports are:
 
 ```text
 API:             http://127.0.0.1:55321
@@ -95,64 +99,89 @@ Studio:          http://127.0.0.1:55323
 Local email UI:  http://127.0.0.1:55324
 ```
 
-After `npm run supabase:start`, copy the local publishable key printed by the CLI into your
-uncommitted `.env.local` when you want the native app to use the local backend. Choose the API
-host for the device being tested:
+For native local-backend testing:
 
-- Windows-hosted web or an emulator that shares the host network: `http://127.0.0.1:55321`
 - Android Emulator: `http://10.0.2.2:55321`
-- Physical phone: `http://YOUR_WINDOWS_LAN_IP:55321` while both devices are on the same network
+- Physical phone: `http://YOUR_WINDOWS_LAN_IP:55321`
 
-Windows Firewall must allow the physical phone to reach port `55321`. The existing hosted-project
-values can remain in `.env` for hosted testing.
+The phone and computer must share a reachable network and Windows Firewall must allow the local API
+port. Hosted Supabase is usually simpler for tunnel-based two-device testing.
 
-### Magic-link authentication settings
+## Magic-link authentication
 
-Configure the Supabase project with:
+Configure:
 
 ```text
 Scheme:       lalab
 Callback:     lalab://auth/callback
 Allowlist:    lalab://**
 Auth method:  Email magic link
+Template:     {{ .ConfirmationURL }}
 ```
 
-Under Authentication → URL Configuration, add `lalab://**` to the redirect URL allowlist. Under
-Authentication → Email Templates → Magic Link, the link target must be:
+The app calls `signInWithOtp` with `emailRedirectTo: lalab://auth/callback`. The callback restores
+the encrypted session and continues to pairing or Home.
 
-```html
-{{ .ConfirmationURL }}
+## Protected provider configuration
+
+No DeepSeek key, Google secret, Supabase secret/service-role key, refresh credential, or encryption
+key belongs in the mobile environment. Configure these names only as protected Supabase secrets:
+
+```text
+DEEPSEEK_API_KEY
+DEEPSEEK_BASE_URL
+DEEPSEEK_MODEL
+DEEPSEEK_USER_ID_SALT
+COACH_CONSENT_POLICY_VERSION
+GOOGLE_OAUTH_CLIENT_IDS
+GOOGLE_OAUTH_CLIENT_SECRET
+GOOGLE_TOKEN_ENCRYPTION_KEY
+NOTIFICATION_WORKER_SECRET
 ```
 
-The app passes `lalab://auth/callback` as `emailRedirectTo`. The callback accepts both Supabase
-implicit-flow token fragments and PKCE authorization codes, stores the resulting session in the
-encrypted native database adapter, and then continues to workspace pairing or Today.
+Use `https://api.deepseek.com`, `deepseek-v4-pro`, and the same Coach policy version shown by the
+current client disclosure. The DeepSeek key will be supplied later; until then Coach intentionally
+returns `Coach is not configured yet` and every non-Coach feature continues to work.
+
+Google platform OAuth client IDs are public and use the
+`EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID`, `EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID`, and
+`EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` variables in `.env.example`. Allowlist those same IDs in the
+server-side `GOOGLE_OAUTH_CLIENT_IDS` secret. Calendar authorization uses code PKCE and the narrow
+`calendar.events.owned` scope.
+
+Never paste provider secrets into source files, `.env.example`, app configuration, logs,
+screenshots, generated types, commits, or chat.
+
+The Mail Garden migration registers `lalab-release-due-letters` with Supabase Cron at one-minute
+granularity. In Supabase Cron, also schedule a one-minute authenticated `POST` to the deployed
+`dispatch-notification-jobs` function and provide `x-lalab-worker-secret` from the protected
+`NOTIFICATION_WORKER_SECRET` value. The worker claims each pending job once, sends only Lalab’s
+generic lock-screen copy, and retries recoverable delivery failures without storing message text.
 
 ## Development builds
 
-SQLCipher and production push notification behavior require a development build; they are not
-available for complete testing in Expo Go.
+SQLCipher, the native date/time picker, photo handling, production push behavior, biometrics, and
+Google PKCE require a development build; Expo Go is not the release validation environment.
 
 ```powershell
-npx eas-cli@latest init
 npx eas-cli@latest build --profile development
 npm run start:dev-client
 ```
 
-After `eas init`, set `EXPO_PUBLIC_EAS_PROJECT_ID` in the build environment. The committed
-`eas.json` contains development, private internal-distribution, and production profiles; public
-store submission remains outside this MVP.
+After native dependency changes, install a newly generated development build. JavaScript/TypeScript
+changes then update from Metro during development without rebuilding the native binary.
 
 ## Verification
 
 ```powershell
-npm run lint
 npm run typecheck
+npm run lint
 npm test
 npm run export:web
 ```
 
-The repository also contains `supabase/tests/database/rls.sql` for direct policy verification.
-Complete release acceptance still requires a linked Supabase project, running Docker for the local
-database suite, EAS/Apple/Google credentials, and two physical devices for encrypted persistence,
-push, deep-link, biometric, unlink/archive, and cross-device concurrency scenarios.
+The repository includes pgTAP suites for core RLS, workspace recovery, and Mail Garden
+letter/reflection/Coach isolation. Final release acceptance still requires a migrated hosted
+Supabase project, protected provider secrets, EAS/Apple/Google credentials, and two physical
+devices for encrypted storage, push, PKCE, deep-link, biometric, unlink/archive, concurrency, and
+cross-platform accessibility scenarios.

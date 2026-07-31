@@ -1,122 +1,131 @@
 ---
 name: Lalab
-description: A private correspondence desk for two partners.
+description: A private Mail Garden for two people.
 ---
 
-# Design System: Lalab
+# Design System: Lalab Mail Garden
 
-## Overview
+## Creative north star
 
-**Creative North Star: "The Correspondence Desk"**
+Lalab feels like correspondence placed in a small shared garden: warm paper, dusty-pink envelopes,
+botanical edges, and a few carefully placed hearts. It is intimate without becoming childish,
+ceremonial, or visually noisy.
 
-Lalab behaves like a private desk where two people leave useful notes, unfold shared plans, and
-keep some pages sealed. Its identity comes from full-width letter sheets, offset paper layers,
-restrained postmarks, folded corners, address lines, and envelope states—not from a dashboard of
-interchangeable pastel cards.
+One dominant object or action leads the first viewport. Dense content such as todos, notes, settings,
+and calendar cells remains flat, familiar, and platform-native. Decorations never overlap editable
+text, keyboards, touch targets, metadata, or dense data.
 
-The system is expressive at meaningful transitions and quiet during routine operation.
-Platform-native navigation, controls, safe areas, back behavior, and accessibility remain
-authoritative. Correspondence is the material language around the task, never friction placed in
-front of it.
+## Visual reference matrix
 
-Key characteristics:
+| Supplied reference | Production authority | Required refinement |
+|---|---|---|
+| Incoming-letter Home | Sealed envelope as first-view focal object, avatars, bell, date/wish summaries, daily feeling | No content preview before opening; no generated portraits; preserve native tabs |
+| New Letter | Fixed recipient, paper inside envelope, large reading field, schedule and send actions | Native multiline input, scalable text, autosave states, one photo, privacy-safe notice |
+| Shared bucket list | Editorial title, category filters, wish/planned count, optional image, add-wish action | Flatter native list, licensed/user media only, no likes or popularity |
+| Couple calendar | Month grid, selected-day agenda, source linkage, connection row | `Connected`, never misleading `Synced`; native agenda alternative; no private activity inference |
+| Reflection/check-in | Daily prompt, explicit private/share choice, readiness, help finding words | No mood score, no partner completion pressure, atomic reveal, non-clinical Coach language |
 
-- Pink-led and neutral-supported, intimate without becoming childish.
-- Broad paper fields and trays rather than repeated floating cards.
-- A visible shared/private distinction expressed through labels, icons, and sealed states.
-- One authored fold/open reveal moment; ordinary state changes use native motion.
-- Original geometric Lalab mark built from two offset folded sheets.
+The mockups define hierarchy and atmosphere. They are not runtime assets, pixel-perfect
+specifications, or permission to reproduce generated people, photography, or unlicensed artwork.
 
-## Colors
+## Permanent light palette
 
-Neutral surfaces own most of each screen. A dimensional rose family marks actions, selections,
-shared correspondence, and the Lalab identity. Pink may own a meaningful paper field, seal, or
-action; it is not scattered across unrelated icons. Success, warning, and error colors leave the
-pink family only when their established meaning and contrast require it.
+Lalab ignores device appearance and always uses the light paper world.
 
-| Role | Light | Dark | Use |
-|---|---|---|---|
-| Primary | `#A62F58` | `#EE9AB2` | Primary actions, shared seals, active navigation |
-| Background | `#F3EFEE` | `#171315` | Desk ground |
-| Paper | `#FFFDFC` | `#211B1E` | Letters, rows, input surfaces |
-| Tray | `#E6DEDB` | `#352D30` | Correspondence tray and segmented control ground |
-| Primary text | `#211A1D` | `#FFF7F8` | Body and headings |
-| Secondary text | `#6F6267` | `#D1C3C7` | Metadata and supporting copy |
-| Success | `#2E7458` | `#7BC5A2` | Completed state only |
-| Warning | `#96601C` | `#E5B56B` | Safety and attention states |
-| Error | `#B3261E` | `#FFB4AB` | Destructive and validation states |
+| Role | Value | Use |
+|---|---:|---|
+| Background | `#FCF8F5` | Warm cream workspace |
+| Paper | `#FFFDFC` | Letters, forms, lists |
+| Soft blush | `#F7E8E6` | Selected filters and quiet surfaces |
+| Envelope pink | `#EBC8C5` | Envelopes and folded shared moments |
+| Primary rose | `#AD4F5B` | Accessible primary actions |
+| Deep rose | `#8D3E49` | Links, icons, selected navigation |
+| Warm charcoal | `#2B2426` | Primary text |
+| Taupe | `#776A68` | Supporting text |
+| Botanical olive | `#7B8063` | Decorative leaves only |
+| Success | `#34745B` | Completed/connected plus a text label |
+| Warning | `#8F601B` | Recoverable attention plus a text label |
+| Error | `#B3261E` | Validation/destructive states plus copy |
+
+Cream and white occupy roughly 75–80% of every screen. Pink marks meaningful action and
+correspondence state; it does not tint every surface.
 
 ## Typography
 
-Native system typography carries the product: San Francisco on Apple platforms and
-Roboto/Material roles on Android. The Lalab wordmark supplies brand character without replacing
-Dynamic Type or scalable system text.
+- **Lora Semibold:** top-level editorial headings and meaningful section titles.
+- **Lora Regular:** letter bodies and short reflective prompts.
+- **Native San Francisco/Roboto roles:** tabs, buttons, inputs, metadata, filters, settings,
+  validation, calendar cells, and data-heavy lists.
 
-Hierarchy is strong but compact. Large native titles name top-level areas, body text reads like
-plain correspondence, and metadata resembles a restrained postmark through weight, size, and
-spacing rather than decorative type.
+All text supports system scaling. Startup may wait briefly for bundled Lora but falls back safely on
+font error. At extreme accessibility sizes, layouts simplify into stacked paper surfaces and the
+Calendar provides an agenda interpretation.
 
-**Native Reading Rule:** never trade text scaling, legibility, or semantic roles for a stationery
-effect.
+## Components
 
-## Layout
+- `PartnerHeader`: editorial title plus accessible paired-avatar workspace control and optional
+  Updates bell.
+- `BotanicalSprig`: code-native SVG decoration, always excluded from the accessibility tree.
+- `MailboxHero`: sealed incoming/empty correspondence focal object with no private preview.
+- `Postmark`: date orientation without gamification.
+- `CorrespondenceTray` / `TrayRow`: shallow staging for upcoming shared information.
+- `SegmentedControl`: native-feeling Bucket List, Todos, and Notes selection.
+- `FeelingSelector`: five labeled private feelings; face marks are supplementary.
+- `PaperRow`: the standard flat data/list row.
+- `VisibilitySelector`: labeled Shared/Private destination.
+- `StatusChip`: text metadata for sync/privacy/completion; never color-only.
+- `PrimaryButton` / `SecondaryButton` / `TextButton`: routine controls without decorative seals.
 
-Top-level screens use platform navigation titles and scrollable content with automatic insets.
-The spatial grammar alternates between one dominant letter sheet, compact correspondence trays,
-and native grouped rows.
+## Screen composition
 
-On compact phones, content is single-column with 16 points of horizontal breathing room. On wider
-screens, reading width is capped at 760 points. The implementation uses a four-point spacing
-foundation, 32-point grouping gaps, and a 120-point scroll tail so content clears the Android FAB
-and native tab bar.
+### Home
 
-## Elevation and shapes
+Time-aware greeting, paired avatars, Updates bell, date postmark, then one dominant sealed envelope.
+Unread copy is `A letter is waiting`; empty copy is `Write something for your person`. The next date
+and newest wish sit in a shallow correspondence tray. The private feeling and deterministic action
+follow below.
 
-Depth comes from offset paper layers, tonal separation, and one low ambient shadow. Resting
-controls and settings rows remain flat. Letter sheets use gently continuous corners; capsules are
-reserved for filters, status, and segmented choices.
+### Together
 
-Use opaque paper and ink materials. Blur belongs only to native navigation or privacy-cover
-behavior, never decorative glassmorphism.
+Editorial title, native segmented selection, search, optional category capsules, an operational
+wish/planned count, and flat rows. Cover images are optional, user-owned, and never required for
+meaning.
 
-The Lalab mark is two offset folded sheets that form a subtle paired “L” gesture. It remains
-legible as a one-color template icon and at notification size.
+### Calendar
 
-## Implemented components
+Connection row, month navigation, accessible seven-column grid, explicit legend, selected-day
+agenda, then native add/export actions. Date markers include labels in the accessibility name and
+private markers never appear to the partner.
 
-- `Postmark`: date orientation without becoming a badge or score.
-- `OpenLetter`: the single focal action on Today, with one folded corner and offset envelope.
-- `CorrespondenceTray` and `TrayRow`: upcoming plan, promise, and remembered-detail rows.
-- `PaperRow`: native-feeling list row used across Notes, Plans, Reflect, and Us.
-- `VisibilitySelector`: immediately visible Shared/Private radio group; never color-only.
-- `Envelope`: sealed and opened weekly check-in states.
-- `StatusChip`: compact sync, privacy, or completion metadata only.
-- `ComposeHeaderButton` / `ComposeFab`: platform-specific creation entry points.
+### Check-in
 
-## Motion and accessibility
+Private daily prompt first, followed by weekly readiness and help-finding-the-words paths. Readiness
+uses labels and sealed envelopes. Revealed answers become paired reading surfaces, stacking at large
+text sizes.
 
-Meaningful fold/open transitions may animate once in a native build. Reduce Motion replaces them
-with a crossfade or immediate change. The MVP deliberately uses immediate state changes until
-native motion can be verified on both physical platforms.
+### Coach
 
-Controls are at least 44 points on iOS and 48 dp on Android where platform-specific sizing applies.
-Text uses system faces and scales. Privacy states include explicit labels and icons. Backgrounding
-is covered by the privacy gate, and optional device authentication can be enabled from Us.
+Private disclosure and limits appear before mode choices. Threads use calm paper bubbles with
+explicit ownership and provider boundaries. Safety guidance replaces ordinary generation; Exit and
+Back remain native and available.
 
-## Do and do not
+## Motion and interaction
 
-Do:
+One restrained envelope open/fold or stamp motion may accompany meaningful correspondence state.
+Reduce Motion uses a crossfade or immediate change. Routine list, settings, capture, and calendar
+interactions use native feedback and gestures.
 
-- Make the current task and privacy destination understandable without relying on color.
-- Use one dominant correspondence object when a screen needs a focal moment.
-- Preserve native sheets, pickers, tab bars, back gestures, text scaling, and platform feedback.
-- Use realistic relationship content without inventing commercial claims.
+The envelope is always a visual frame around native inputs. Cursor movement, selection, dictation,
+keyboard scrolling, autofill, date/time pickers, system photo picking, Back, and safe areas remain
+platform-owned.
 
-Do not:
+## Accessibility and safety rules
 
-- Recreate the reference sheet’s rainbow card stack, hands-and-heart icon, or illustrated couple.
-- Nest cards or wrap every row in a rounded rectangle.
-- Use wax-seal ornament, handwriting fonts, paper grain, or postal decoration so heavily that
-  capture becomes ceremonial.
-- Use pink as the only signal for privacy, validation, completion, or danger.
-- Introduce relationship scores, progress rings, streaks, or gamified celebration.
+- Minimum targets: 44 pt iOS, 48 dp Android.
+- Decorations are hidden from screen readers.
+- Pink, flowers, hearts, icons, and emoji never carry status alone.
+- No tiny gray metadata; Taupe text must retain verified contrast at its final size.
+- No generated sample portraits or unlicensed photography.
+- No serif on controls, filters, tab labels, validation, settings, or calendar cells.
+- No wax seal on routine actions.
+- No scoring, streaks, likes, partner activity tracking, or pressure animation.
