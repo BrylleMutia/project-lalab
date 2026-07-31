@@ -34,7 +34,7 @@ export default function TabsLayout() {
           name={tab.name}
           options={{
             title: tab.label,
-            tabBarIcon: ({ color }) => <Glyph name={tab.glyph} color={color} />,
+            tabBarIcon: ({ color }) => <Glyph name={tab.glyph} color={String(color)} />,
           }}
         />
       ))}
