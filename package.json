@@ -23,7 +23,7 @@
     "expo-linking": "~56.0.16",
     "expo-local-authentication": "~56.0.5",
     "expo-notifications": "~56.0.22",
-    "expo-router": "^5.1.11",
+    "expo-router": "~57.0.9",
     "expo-secure-store": "~56.0.4",
     "expo-splash-screen": "^57.0.5",
     "expo-sqlite": "~56.0.5",
