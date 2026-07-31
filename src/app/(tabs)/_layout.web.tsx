@@ -5,11 +5,11 @@ import { Glyph } from '@/components/glyph';
 import { useTheme } from '@/hooks/use-theme';
 
 const routes = [
-  { name: 'today', label: 'Today', icon: 'spark' },
-  { name: 'notes', label: 'Notes', icon: 'note' },
-  { name: 'plans', label: 'Plans', icon: 'calendar' },
-  { name: 'reflect', label: 'Reflect', icon: 'reflection' },
-  { name: 'us', label: 'Us', icon: 'people' },
+  { name: 'home', label: 'Home', icon: 'home' },
+  { name: 'together', label: 'Together', icon: 'heart' },
+  { name: 'calendar', label: 'Calendar', icon: 'calendar' },
+  { name: 'check-in', label: 'Check-in', icon: 'reflection' },
+  { name: 'coach', label: 'Coach', icon: 'coach' },
 ] as const;
 
 export default function WebTabsLayout() {
@@ -18,7 +18,7 @@ export default function WebTabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: theme.primary,
+        tabBarActiveTintColor: theme.accent,
         tabBarInactiveTintColor: theme.textSecondary,
         tabBarStyle: { backgroundColor: theme.paper, borderTopColor: theme.outline, height: 68 },
       }}>
@@ -36,6 +36,9 @@ export default function WebTabsLayout() {
             ),
           }}
         />
+      ))}
+      {['today', 'notes', 'plans', 'reflect', 'us'].map((name) => (
+        <Tabs.Screen key={name} name={name} options={{ href: null }} />
       ))}
     </Tabs>
   );
