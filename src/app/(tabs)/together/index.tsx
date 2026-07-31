@@ -251,7 +251,15 @@ export default function TogetherScreen() {
           </View>
         )}
       </View>
-      <PrimaryButton icon="compose" onPress={() => router.push('/capture')}>
+      <PrimaryButton
+        icon="compose"
+        onPress={() =>
+          router.push(
+            `/capture?kind=${
+              segment === 'bucket' ? 'bucket_item' : segment === 'todos' ? 'todo' : 'mention'
+            }` as never,
+          )
+        }>
         {segment === 'bucket' ? 'Add a wish' : segment === 'todos' ? 'Add a todo' : 'Add a note'}
       </PrimaryButton>
     </Screen>

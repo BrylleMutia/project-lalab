@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import { Alert, Pressable, View } from 'react-native';
 
@@ -14,13 +14,18 @@ import { useLalab } from '@/providers/lalab-provider';
 import { scheduleItemReminder } from '@/services/notifications';
 import { pickAndUploadBucketPhoto } from '@/repositories/media-repository';
 
-const kinds: RelationshipItemKind[] = ['mention', 'bucket_item', 'todo', 'event'];
+const kinds: RelationshipItemKind[] = ['bucket_item', 'todo', 'mention', 'event'];
 
 export default function CaptureScreen() {
   const router = useRouter();
+  const { kind: requestedKind } = useLocalSearchParams<{ kind?: string }>();
   const theme = useTheme();
   const { state, partnerProfile, addItem } = useLalab();
-  const [kind, setKind] = React.useState<RelationshipItemKind>('mention');
+  const [kind, setKind] = React.useState<RelationshipItemKind>(
+    requestedKind && kinds.includes(requestedKind as RelationshipItemKind)
+      ? (requestedKind as RelationshipItemKind)
+      : 'mention',
+  );
   const [visibility, setVisibility] = React.useState<Visibility>('shared');
   const [title, setTitle] = React.useState('');
   const [detail, setDetail] = React.useState('');
