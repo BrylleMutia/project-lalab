@@ -7,7 +7,7 @@
     "icon": "./assets/images/lalab-icon.png",
     "scheme": "lalab",
     "newArchEnabled": true,
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.brylle.lalab",
@@ -19,7 +19,7 @@
     "android": {
       "package": "com.brylle.lalab",
       "adaptiveIcon": {
-        "backgroundColor": "#F7EEF0",
+        "backgroundColor": "#FCF8F5",
         "foregroundImage": "./assets/images/lalab-android-foreground.png",
         "monochromeImage": "./assets/images/lalab-android-monochrome.png"
       },
@@ -39,13 +39,17 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F7EEF0",
+          "backgroundColor": "#FCF8F5",
           "image": "./assets/images/lalab-splash.png",
-          "imageWidth": 132,
-          "dark": {
-            "backgroundColor": "#1C1719",
-            "image": "./assets/images/lalab-splash.png"
-          }
+          "imageWidth": 132
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose one photo to attach to a private Lalab letter or shared bucket-list wish.",
+          "cameraPermission": false,
+          "microphonePermission": false
         }
       ],
       [
@@ -65,7 +69,7 @@
         "expo-notifications",
         {
           "icon": "./assets/images/lalab-notification.png",
-          "color": "#A62F58",
+          "color": "#F2AFC2",
           "defaultChannel": "lalab-general"
         }
       ],

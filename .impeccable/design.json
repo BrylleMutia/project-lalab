@@ -1,6 +1,6 @@
 {
   "product": "Lalab",
-  "northStar": "Correspondence Desk",
+  "northStar": "Mail Garden",
   "platform": "adaptive",
   "tokens": {
     "source": "src/constants/theme.ts",
@@ -9,19 +9,25 @@
   },
   "components": [
     "Postmark",
-    "OpenLetter",
+    "PartnerHeader",
+    "BotanicalSprig",
+    "MailboxHero",
     "CorrespondenceTray",
     "TrayRow",
     "PaperRow",
     "VisibilitySelector",
-    "Envelope",
+    "FeelingSelector",
+    "SegmentedControl",
     "StatusChip",
     "ComposeHeaderButton",
     "ComposeFab"
   ],
   "rules": [
+    "Warm cream and white own 75-80 percent of every screen",
     "One dominant correspondence object per focal screen",
     "Shared and private are always labeled, never color-only",
+    "Lora is editorial; controls and data use native typography",
+    "Flowers and hearts never overlap editable or dense content",
     "Native navigation and controls remain authoritative",
     "No scores, streaks, surveillance, or rainbow feature cards"
   ]
