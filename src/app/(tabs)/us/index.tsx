@@ -15,6 +15,10 @@ import { useLalab } from '@/providers/lalab-provider';
 import { useTheme } from '@/hooks/use-theme';
 import { deleteAccount, unlinkSpace } from '@/repositories/couple-repository';
 import { disableThisUserPushTokens, registerThisDevice } from '@/repositories/device-repository';
+import {
+  connectGoogleCalendar,
+  disconnectGoogleCalendar,
+} from '@/services/google-calendar';
 
 function Setting({
   label,
@@ -61,6 +65,7 @@ export default function UsScreen() {
     updateCurrentProfile,
     updateNotificationPreferences,
     setBiometricLockEnabled,
+    refresh,
   } = useLalab();
   const [name, setName] = React.useState(currentProfile.displayName);
   const [favorites, setFavorites] = React.useState(currentProfile.favorites.join(', '));
@@ -105,6 +110,16 @@ export default function UsScreen() {
         </View>
         <StatusChip label={isDemo ? 'On-device demo' : state.workspace.status} tone="rose" />
       </View>
+
+      {!isDemo && state.workspace.status === 'awaiting_partner' ? (
+        <PaperRow
+          icon="envelope"
+          title="Partner invitation"
+          detail="Open or replace the one-time invitation for your partner."
+          meta="Waiting for your partner"
+          onPress={() => router.push('/pairing')}
+        />
+      ) : null}
 
       <View style={{ gap: Spacing.md }}>
         <SectionHeader title="Your profile" />
@@ -233,6 +248,64 @@ export default function UsScreen() {
           detail="Use device credentials or biometrics after leaving Lalab"
           value={state.biometricLockEnabled}
           onValueChange={setBiometricLockEnabled}
+        />
+      </View>
+
+      <View style={{ gap: Spacing.md }}>
+        <SectionHeader title="Connections & Coach privacy" />
+        <PaperRow
+          icon="calendar"
+          title="Google Calendar"
+          detail={
+            state.calendarConnection.status === 'connected'
+              ? 'Connected · explicit one-way export only'
+              : 'Connect your own account without importing unrelated events'
+          }
+          meta={state.calendarConnection.status}
+          onPress={() => {
+            if (state.calendarConnection.status === 'connected') {
+              Alert.alert(
+                'Disconnect Google Calendar?',
+                'Lalab stops future exports. Existing Google events remain in your calendar.',
+                [
+                  { text: 'Keep connected', style: 'cancel' },
+                  {
+                    text: 'Disconnect',
+                    style: 'destructive',
+                    onPress: () =>
+                      disconnectGoogleCalendar()
+                        .then(refresh)
+                        .catch((error) =>
+                          Alert.alert(
+                            'Couldn’t disconnect',
+                            error instanceof Error ? error.message : 'Please try again.',
+                          ),
+                        ),
+                  },
+                ],
+              );
+            } else {
+              connectGoogleCalendar()
+                .then((connected) => (connected ? refresh() : undefined))
+                .catch((error) =>
+                  Alert.alert(
+                    'Couldn’t connect',
+                    error instanceof Error ? error.message : 'Please try again.',
+                  ),
+                );
+            }
+          }}
+        />
+        <PaperRow
+          icon="lock"
+          title="DeepSeek Coach"
+          detail={
+            state.coachConsent.acceptedAt && !state.coachConsent.revokedAt
+              ? 'Enabled for this account · consent can be revoked in Coach'
+              : 'Optional · disabled until you accept the current disclosure'
+          }
+          meta="Private per user"
+          onPress={() => router.push('/(tabs)/coach' as never)}
         />
       </View>
 
