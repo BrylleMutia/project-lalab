@@ -14,8 +14,8 @@ export function formatMoment(value?: string) {
 export function itemKindLabel(kind: RelationshipItemKind) {
   return {
     mention: 'Note',
-    event: 'Plan / Event',
-    bucket_item: 'Bucket wish',
+    event: 'Event',
+    bucket_item: 'Bucket',
     todo: 'To-do',
     date_idea: 'Date idea',
     promise: 'Promise',
