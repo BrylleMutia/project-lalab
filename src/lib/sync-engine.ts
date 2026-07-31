@@ -1,4 +1,4 @@
-import type { CheckInInput, DailyReflection, RelationshipItem, WeeklyCheckIn } from '@/domain/types';
+import type { CheckInInput, DailyReflection, Letter, RelationshipItem, WeeklyCheckIn } from '@/domain/types';
 import {
   listOutbox,
   markOutboxAttempt,
@@ -15,7 +15,11 @@ function toServerItem(item: RelationshipItem) {
     author_id: item.authorId,
     subject_id: item.subjectId ?? null,
     assignee_id: item.assigneeId ?? null,
+    assignee_mode: item.assigneeMode ?? null,
     kind: item.kind,
+    bucket_category: item.bucketCategory ?? null,
+    source_item_id: item.sourceItemId ?? null,
+    cover_path: item.coverPath ?? null,
     title: item.title,
     detail: item.detail ?? null,
     visibility: item.visibility,
@@ -23,6 +27,7 @@ function toServerItem(item: RelationshipItem) {
     starts_at: item.startsAt ?? null,
     due_at: item.dueAt ?? null,
     snoozed_until: item.snoozedUntil ?? null,
+    completed_at: item.completedAt ?? null,
     version: item.version,
     created_at: item.createdAt,
     updated_at: item.updatedAt,
@@ -39,6 +44,7 @@ async function flushOperation(operation: OutboxOperation) {
       id: reflection.id,
       workspace_id: reflection.workspaceId,
       author_id: reflection.authorId,
+      feeling: reflection.feeling ?? null,
       felt_good: reflection.feltGood,
       needs_attention: reflection.needsAttention,
       next_intention: reflection.nextIntention,
@@ -46,6 +52,88 @@ async function flushOperation(operation: OutboxOperation) {
       updated_at: reflection.createdAt,
     });
     if (error) throw error;
+    return true;
+  }
+
+  if (operation.tableName === 'letters') {
+    const letter = operation.payload as Letter;
+    if (operation.operation === 'delete') {
+      const payload = operation.payload as { id: string; storagePaths?: string[] };
+      if (payload.storagePaths?.length) {
+        const { error: storageError } = await supabase.storage
+          .from('letter-media')
+          .remove(payload.storagePaths);
+        if (storageError) throw storageError;
+      }
+      const { error: attachmentError } = await supabase
+        .from('letter_attachments')
+        .delete()
+        .eq('letter_id', payload.id);
+      if (attachmentError) throw attachmentError;
+      const { error } = await supabase.from('letters').delete().eq('id', payload.id);
+      if (error) throw error;
+      return true;
+    }
+    if (letter.status === 'sent') {
+      const { error } = await supabase.rpc('send_letter', { target_letter: letter.id });
+      if (error) throw error;
+      return true;
+    }
+    if (letter.status === 'scheduled') {
+      const { error } = await supabase.rpc('schedule_letter', {
+        target_letter: letter.id,
+        release_at: letter.scheduledFor,
+        author_timezone: letter.scheduledTimezone ?? 'UTC',
+      });
+      if (error) throw error;
+      return true;
+    }
+    if (letter.status === 'cancelled') {
+      const { error } = await supabase.rpc('cancel_scheduled_letter', { target_letter: letter.id });
+      if (error) throw error;
+      return true;
+    }
+    if (letter.status === 'read') {
+      const { error } = await supabase.rpc('mark_letter_read', { target_letter: letter.id });
+      if (error) throw error;
+      return true;
+    }
+    if (letter.status === 'delivered') {
+      const { error } = await supabase.rpc('acknowledge_letter_delivery', {
+        target_letter: letter.id,
+      });
+      if (error) throw error;
+      return true;
+    }
+    const { error } = await supabase.from('letters').upsert({
+      id: letter.id,
+      workspace_id: letter.workspaceId,
+      author_id: letter.authorId,
+      recipient_id: letter.recipientId,
+      subject: letter.subject ?? null,
+      body: letter.body,
+      status: 'draft',
+      version: letter.version,
+      created_at: letter.createdAt,
+      updated_at: letter.updatedAt,
+    });
+    if (error) throw error;
+    if (letter.attachments.length) {
+      const { error: attachmentError } = await supabase.from('letter_attachments').upsert(
+        letter.attachments.map((attachment) => ({
+          id: attachment.id,
+          letter_id: letter.id,
+          kind: attachment.kind,
+          storage_path: attachment.storagePath ?? null,
+          memory_source: attachment.memorySource ?? null,
+          source_record_id: attachment.sourceRecordId ?? null,
+          snapshot_title: attachment.snapshotTitle ?? null,
+          snapshot_text: attachment.snapshotText ?? null,
+          created_at: attachment.createdAt,
+        })),
+      );
+      if (attachmentError) throw attachmentError;
+    }
     return true;
   }
 

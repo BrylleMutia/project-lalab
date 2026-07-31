@@ -52,6 +52,25 @@ export async function removeOutbox(id: string) {
   }
 }
 
+export async function removeOutboxForRecord(
+  tableName: OutboxOperation['tableName'],
+  recordId: string,
+) {
+  const current = await listOutbox();
+  if (canUseStorage()) {
+    globalThis.localStorage.setItem(
+      OUTBOX_KEY,
+      JSON.stringify(
+        current.filter((operation) => {
+          if (operation.tableName !== tableName) return true;
+          const payload = operation.payload as { id?: unknown };
+          return payload.id !== recordId;
+        }),
+      ),
+    );
+  }
+}
+
 export async function markOutboxAttempt(id: string) {
   const current = await listOutbox();
   if (canUseStorage()) {

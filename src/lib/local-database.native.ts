@@ -147,6 +147,30 @@ export async function removeOutbox(id: string) {
   await database.runAsync('DELETE FROM outbox WHERE id = ?', id);
 }
 
+export async function removeOutboxForRecord(
+  tableName: OutboxOperation['tableName'],
+  recordId: string,
+) {
+  const database = await getDatabase();
+  const rows = await database.getAllAsync<{ id: string; payload: string }>(
+    'SELECT id, payload FROM outbox WHERE table_name = ?',
+    tableName,
+  );
+  const matchingIds = rows
+    .filter((row) => {
+      try {
+        const payload = JSON.parse(row.payload) as { id?: unknown };
+        return payload.id === recordId;
+      } catch {
+        return false;
+      }
+    })
+    .map((row) => row.id);
+  for (const id of matchingIds) {
+    await database.runAsync('DELETE FROM outbox WHERE id = ?', id);
+  }
+}
+
 export async function markOutboxAttempt(id: string) {
   const database = await getDatabase();
   await database.runAsync('UPDATE outbox SET attempts = attempts + 1 WHERE id = ?', id);
